@@ -1,0 +1,13 @@
+<!-- Draggable Paint Icon -->
+<div
+  #paintIcon
+  class="paint-icon"
+  [ngStyle]="getIconStyle()"
+  (mousedown)="onMouseDown($event)"
+  (click)="openColorPicker()"
+  [class.dragging]="isDragging"
+  matTooltip="Theme Color Picker"
+  matTooltipPosition="above"
+>
+  <mat-icon>palette</mat-icon>
+</div>

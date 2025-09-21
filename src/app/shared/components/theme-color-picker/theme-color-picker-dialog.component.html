@@ -1,0 +1,146 @@
+<h2 mat-dialog-title>Theme Color Picker</h2>
+<mat-dialog-content class="mat-typography">
+  <!-- Color Form -->
+  <form [formGroup]="colorForm" class="color-picker-wrapper">
+    <!-- Primary Color (Required) -->
+    <mat-form-field appearance="outline" floatLabel="always" class="hex-input">
+      <mat-label>Primary Color</mat-label>
+      <input
+        type="color"
+        [value]="colorForm.get('primary')?.value"
+        (change)="onColorChange('primary', $event)"
+        class="color-picker-input"
+        matPrefix
+      />
+      <input
+        matInput
+        formControlName="primary"
+        placeholder="#1976d2"
+        maxlength="7"
+        required
+      />
+      <mat-error *ngIf="colorForm.get('primary')?.hasError('required')">
+        Primary color is required
+      </mat-error>
+      <mat-error *ngIf="colorForm.get('primary')?.hasError('invalidHex')">
+        Please enter a valid hex color (e.g., #1976d2)
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Accent Color (Optional) -->
+    <mat-form-field appearance="outline" floatLabel="always" class="hex-input">
+      <mat-label>Accent Color</mat-label>
+      <input
+        type="color"
+        [value]="
+          colorForm.get('accent')?.value || colorForm.get('primary')?.value
+        "
+        (change)="onColorChange('accent', $event)"
+        class="color-picker-input"
+        matPrefix
+      />
+      <input
+        matInput
+        formControlName="accent"
+        placeholder="#ff4081"
+        maxlength="7"
+      />
+      <mat-error *ngIf="colorForm.get('accent')?.hasError('invalidHex')">
+        Please enter a valid hex color (e.g., #ff4081)
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Warn Color (Optional) -->
+    <mat-form-field appearance="outline" floatLabel="always" class="hex-input">
+      <mat-label>Warn Color</mat-label>
+      <input
+        type="color"
+        [value]="colorForm.get('warn')?.value || '#f44336'"
+        (change)="onColorChange('warn', $event)"
+        class="color-picker-input"
+        matPrefix
+      />
+      <input
+        matInput
+        formControlName="warn"
+        placeholder="#f44336"
+        maxlength="7"
+      />
+      <mat-error *ngIf="colorForm.get('warn')?.hasError('invalidHex')">
+        Please enter a valid hex color (e.g., #f44336)
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Theme Name (Required) -->
+    <mat-form-field appearance="outline" floatLabel="always" class="theme-name-input">
+      <mat-label>Theme Name</mat-label>
+      <input
+        matInput
+        formControlName="themeName"
+        placeholder="My Custom Theme"
+        maxlength="50"
+        required
+      />
+      <mat-error *ngIf="colorForm.get('themeName')?.hasError('required')">
+        Theme name is required
+      </mat-error>
+      <mat-error *ngIf="colorForm.get('themeName')?.hasError('minlength')">
+        Theme name must be at least 1 character
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Color History -->
+    <div class="color-history" *ngIf="colorHistory.length > 0">
+      <h4>Recent Colors</h4>
+      <div class="history-grid">
+        <div
+          *ngFor="let historyItem of colorHistory; trackBy: trackByThemeName"
+          class="history-item"
+          [class.selected]="isThemeSelected(historyItem.themeName)"
+          (click)="applyHistoryColor(historyItem)"
+        >
+          <button
+            mat-icon-button
+            class="delete-button"
+            (click)="deleteTheme(historyItem.themeName, $event)"
+            matTooltip="Delete this theme"
+            aria-label="Delete theme"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+          
+          <div class="history-colors">
+            <div
+              class="history-color primary"
+              [style.background-color]="historyItem.primary"
+              title="Primary"
+            ></div>
+            <div
+              class="history-color accent"
+              [style.background-color]="historyItem.accent"
+              title="Accent"
+            ></div>
+            <div
+              class="history-color warn"
+              [style.background-color]="historyItem.warn"
+              title="Warn"
+            ></div>
+          </div>
+          <div class="history-theme-name"><strong>{{ historyItem.themeName }}</strong></div>
+        </div>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>Close</button>
+  <button
+    mat-raised-button
+    cdkFocusInitial
+    color="primary"
+    (click)="applyTheme()"
+    [disabled]="colorForm.invalid"
+  >
+    Apply Theme
+  </button>
+</mat-dialog-actions>

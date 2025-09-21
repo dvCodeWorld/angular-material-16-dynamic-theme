@@ -1,20 +1,40 @@
 {
-  "name": "dynamic-theme",
-  "version": "0.0.0",
+  "name": "angular-material-16-dynamic-theme",
+  "version": "1.0.0",
+  "description": "A comprehensive Angular Material 16 application demonstrating dynamic custom theming with real-time color picker, theme history, and all Material components showcase",
+  "author": "Divyanshu Shrivastava",
+  "license": "MIT",
+  "keywords": ["angular", "material-design", "dynamic-theme", "color-picker", "angular-material 16", "theme-switcher"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dvCodeWorld/angular-material-16-dynamic-theme.git"
+  },
+  "homepage": "https://github.com/dvCodeWorld/angular-material-16-dynamic-theme#readme",
+  "bugs": {
+    "url": "https://github.com/dvCodeWorld/angular-material-16-dynamic-theme/issues"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "serve": "ng serve",
     "build": "ng build",
+    "build:prod": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:watch": "ng test --watch",
+    "test:coverage": "ng test --code-coverage",
+    "lint": "ng lint",
+    "e2e": "ng e2e",
+    "analyze": "ng build --stats-json && npx webpack-bundle-analyzer dist/angular-material-16-dynamic-theme/stats.json"
   },
-  "private": true,
   "dependencies": {
     "@angular/animations": "^16.1.0",
+    "@angular/cdk": "^16.2.14",
     "@angular/common": "^16.1.0",
     "@angular/compiler": "^16.1.0",
     "@angular/core": "^16.1.0",
     "@angular/forms": "^16.1.0",
+    "@angular/material": "^16.2.14",
     "@angular/platform-browser": "^16.1.0",
     "@angular/platform-browser-dynamic": "^16.1.0",
     "@angular/router": "^16.1.0",

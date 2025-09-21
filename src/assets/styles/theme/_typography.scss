@@ -1,0 +1,19 @@
+@use '@angular/material' as mat;
+
+// Custom Typography Configuration for Angular Material 16
+$my-custom-typography: mat.define-typography-config(
+    $font-family: var(--font-family),
+    $headline-1: mat.define-typography-level(var(--font-size-4xl), var(--line-height-tight), var(--font-weight-bold)),
+    $headline-2: mat.define-typography-level(var(--font-size-3xl), var(--line-height-tight), var(--font-weight-bold)),
+    $headline-3: mat.define-typography-level(var(--font-size-2xl), var(--line-height-tight), var(--font-weight-semibold)),
+    $headline-4: mat.define-typography-level(var(--font-size-xl), var(--line-height-snug), var(--font-weight-semibold)),
+    $headline-5: mat.define-typography-level(var(--font-size-lg), var(--line-height-snug), var(--font-weight-medium)),
+    $headline-6: mat.define-typography-level(var(--font-size-md), var(--line-height-snug), var(--font-weight-medium)),
+    $subtitle-1: mat.define-typography-level(var(--font-size-base), var(--line-height-normal), var(--font-weight-medium)),
+    $subtitle-2: mat.define-typography-level(var(--font-size-sm), var(--line-height-normal), var(--font-weight-medium)),
+    $body-1: mat.define-typography-level(var(--font-size-base), var(--line-height-relaxed), var(--font-weight-regular)),
+    $body-2: mat.define-typography-level(var(--font-size-sm), var(--line-height-normal), var(--font-weight-regular)),
+    $caption: mat.define-typography-level(var(--font-size-xs), var(--line-height-normal), var(--font-weight-regular)),
+    $button: mat.define-typography-level(var(--font-size-sm), 1, var(--font-weight-semibold)),
+    $overline: mat.define-typography-level(var(--font-size-xs), 1, var(--font-weight-medium))
+);

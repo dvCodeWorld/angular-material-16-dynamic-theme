@@ -1,0 +1,1 @@
+export const CUSTOM_THEME_MATERIAL_VARIABLES_ID = 'custom-theme-material-variables';

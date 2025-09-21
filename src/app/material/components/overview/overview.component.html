@@ -1,0 +1,20 @@
+<section class="card-container">
+  <mat-card
+    *ngFor="let component of components"
+    (mouseenter)="active = component.name"
+    (mouseleave)="active = ''"
+    (click)="navigateToComponent(component)"
+    [ngClass]="active === component.name ? 'background-primary' : ''"
+    style="cursor: pointer;"
+  >
+    <mat-card-header>
+      <mat-icon mat-card-avatar>{{ component.icon }}</mat-icon>
+      <mat-card-title>{{
+        component.name
+      }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>{{ component.description }}</p>
+    </mat-card-content>
+  </mat-card>
+</section>

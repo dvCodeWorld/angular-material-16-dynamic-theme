@@ -1,0 +1,5 @@
+.content {
+  padding: 24px;
+  height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+}

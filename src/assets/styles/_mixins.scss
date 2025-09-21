@@ -1,0 +1,22 @@
+@use "@angular/material" as mat;
+
+@mixin define-theme-colors($primary-palette, $accent-palette, $warn-palette) {
+    --mat-primary-color: #{mat.get-color-from-palette($primary-palette, 900)};
+    --mat-accent-color: #{mat.get-color-from-palette($accent-palette, 900)};
+    --mat-warn-color: #{mat.get-color-from-palette($warn-palette, 900)};
+}
+
+@mixin create-color-utilities() {
+    $colors: 'primary', 'accent', 'warn';
+
+    @each $name in $colors {
+        .color-#{$name} {
+            color: var(--mat-#{$name}-color) !important;
+        }
+
+        .background-#{$name} {
+            background-color: var(--mat-#{$name}-color) !important;
+            color: #ffffff !important;
+        }
+    }
+}

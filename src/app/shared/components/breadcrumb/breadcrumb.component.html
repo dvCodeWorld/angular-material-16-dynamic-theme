@@ -1,0 +1,23 @@
+<nav class="breadcrumb-nav" aria-label="Breadcrumb">
+  <ol class="breadcrumb-list">
+    <li 
+      *ngFor="let breadcrumb of breadcrumbs; let last = last" 
+      class="breadcrumb-item"
+      [class.active]="breadcrumb.active"
+    >
+      <button 
+        *ngIf="!breadcrumb.active" 
+        mat-button 
+        class="breadcrumb-link"
+        (click)="navigateTo(breadcrumb.url)"
+      >
+        <mat-icon *ngIf="breadcrumb.label === 'Home'" class="home-icon">home</mat-icon>
+        {{ breadcrumb.label }}
+      </button>
+      <span *ngIf="breadcrumb.active" class="breadcrumb-current">
+        {{ breadcrumb.label }}
+      </span>
+      <mat-icon *ngIf="!last" class="breadcrumb-separator">chevron_right</mat-icon>
+    </li>
+  </ol>
+</nav>

@@ -1,0 +1,29 @@
+.paint-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--mat-primary-color), var(--mat-accent-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  user-select: none;
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  &.dragging {
+    transform: scale(0.95);
+    opacity: 0.8;
+    cursor: grabbing;
+  }
+
+  mat-icon {
+    color: white;
+    font-size: 24px;
+  }
+}
