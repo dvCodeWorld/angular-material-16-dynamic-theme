@@ -4,7 +4,7 @@
   "description": "A comprehensive Angular Material 16 application demonstrating dynamic custom theming with real-time color picker, theme history, and all Material components showcase",
   "author": "Divyanshu Shrivastava",
   "license": "MIT",
-  "keywords": ["angular", "material-design", "dynamic-theme", "color-picker", "angular-material 16", "theme-switcher"],
+  "keywords": ["angular", "material-design", "dynamic-theme", "color-picker", "angular-material 16", "theme-switcher", "angular material 16 custom theme"],
   "repository": {
     "type": "git",
     "url": "https://github.com/dvCodeWorld/angular-material-16-dynamic-theme.git"
