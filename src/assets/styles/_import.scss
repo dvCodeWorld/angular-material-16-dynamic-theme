@@ -1,2 +1,5 @@
-@import "./_variables.scss";
-@import './theme/theme.scss';
+// Core variables and mixins
+@use './_variables' as *;
+
+// Theme configuration
+@use './theme/theme';

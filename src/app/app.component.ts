@@ -39,7 +39,7 @@ export class AppComponent {
    * @param themeScheme - The new theme scheme to apply
    */
   updateThemeScheme(themeScheme: ThemeScheme) {
-    this._themeService.updateTheme(themeScheme);
+    this._themeService.updateThemeScheme(themeScheme);
     this.currentThemeScheme = themeScheme;
   }
 }

@@ -2,6 +2,7 @@
 @use "./_palette" as palette;
 @use "./typography" as typography;
 @use "../mixins" as mixins;
+@use "sass:map";
 
 // Base theme styles (common to all themes)
 @include mat.core();
@@ -17,61 +18,66 @@ $primary-palette-dark: palette.$my-custom-primary-palette-dark;
 $accent-palette-dark: palette.$my-custom-accent-palette-dark;
 $warn-palette-dark: palette.$my-custom-warn-palette-dark;
 
-// Light Theme Configuration
-$light-theme: mat.define-light-theme((color: (primary: $primary-palette,
-                accent: $accent-palette,
-                warn: $warn-palette,
-            ),
-            typography: typography.$my-custom-typography,
-        ));
+// Theme configuration with density and typography
+@mixin theme($theme, $primary, $accent, $warn) {
+  // Apply the theme styles for Angular Material components
+  @include mat.all-component-themes($theme);
+  @include mat.all-component-densities($theme);
+  @include mixins.define-theme-colors($primary, $accent, $warn);
+}
 
-// Dark Theme Configuration - using lighter color variants for proper dark theme contrast
-$dark-theme: mat.define-dark-theme((color: (primary: $primary-palette-dark,
-                accent: $accent-palette-dark,
-                warn: $warn-palette-dark,
-            ),
-            typography: typography.$my-custom-typography,
-        ));
+// Light Theme Configuration
+$light-theme: mat.define-light-theme((
+  color: (
+    primary: $primary-palette,
+    accent: $accent-palette,
+    warn: $warn-palette,
+  ),
+  typography: $typography,
+  density: 0,
+));
+
+// Dark Theme Configuration
+$dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $primary-palette-dark,
+    accent: $accent-palette-dark,
+    warn: $warn-palette-dark,
+  ),
+  typography: $typography,
+  density: 0,
+));
 
 // Apply themes based on the class attached to the body tag
 .theme-light {
-    @include mat.all-component-themes($light-theme);
-    @include mat.all-component-densities($light-theme);
-    @include mixins.define-theme-colors($primary-palette, $accent-palette, $warn-palette);
+  @include theme($light-theme, $primary-palette, $accent-palette, $warn-palette);
 }
 
 .theme-dark {
-    @include mat.all-component-themes($dark-theme);
-    @include mat.all-component-densities($dark-theme);
-    @include mixins.define-theme-colors($primary-palette-dark, $accent-palette-dark, $warn-palette-dark);
+  @include theme($dark-theme, $primary-palette-dark, $accent-palette-dark, $warn-palette-dark);
 }
 
+// For system preference-based theming
 .theme-color-scheme {
-    @include mat.all-component-themes($light-theme);
-    @include mat.all-component-densities($light-theme);
-    @include mixins.define-theme-colors($primary-palette, $accent-palette, $warn-palette);
+  @include theme($light-theme, $primary-palette, $accent-palette, $warn-palette);
 
-    @media (prefers-color-scheme: dark) {
-        @include mat.all-component-themes($dark-theme);
-        @include mat.all-component-densities($dark-theme);
-        @include mixins.define-theme-colors($primary-palette-dark, $accent-palette-dark, $warn-palette-dark);
-    }
+  @media (prefers-color-scheme: dark) {
+    @include theme($dark-theme, $primary-palette-dark, $accent-palette-dark, $warn-palette-dark);
+  }
 }
 
-// Apply the typography styles globally
-@include mat.typography-hierarchy(typography.$my-custom-typography);
+// Apply typography only once at the root level
+@include mat.typography-hierarchy($typography);
 
 // Create global color and background utility classes
 @include mixins.create-color-utilities();
 
-// Specific Angular Material component overrides
+// Base typography for the application
 body.mat-typography {
-    font-family: var(--font-family), sans-serif !important;
+  font-family: var(--font-family, Roboto, "Helvetica Neue", sans-serif) !important;
+  margin: 0;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-
-// Override any inherited font families for nested elements
-// [class*="mat-"] *,
-// [class^="mat-"] * {
-//     font-family: inherit !important;
-// }
 

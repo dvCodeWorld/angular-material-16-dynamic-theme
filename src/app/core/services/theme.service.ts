@@ -40,7 +40,7 @@ export class ThemeService {
 		if (this.isValidThemeScheme(storedTheme)) {
 			this.currentThemeScheme = storedTheme;
 		}
-		this.updateTheme(this.currentThemeScheme);
+		this.updateThemeScheme(this.currentThemeScheme);
 	}
 
 	/**
@@ -48,7 +48,7 @@ export class ThemeService {
 	 * Removes old theme classes and adds new one, loads CSS variables
 	 * @param theme - The theme scheme to apply
 	 */
-	updateTheme(theme: ThemeScheme) {
+	updateThemeScheme(theme: ThemeScheme) {
 		this.currentThemeScheme = theme;
 		localStorage.setItem('theme', theme);
 
@@ -61,10 +61,10 @@ export class ThemeService {
 		this.renderer.addClass(document.body, theme);
 
 		// Always ensure material variables CSS is loaded for proper theming
-		this.loadMaterialVariablesCSS();
+		// this.loadMaterialVariablesCSS();
 
 		// Apply default theme colors based on theme scheme
-		this.applyDefaultThemeColors(theme);
+		// this.applyDefaultThemeColors(theme);
 	}
 
 	/**

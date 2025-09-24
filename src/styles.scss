@@ -1,11 +1,17 @@
+// Import the main styles (includes theme and variables)
 @import "assets/styles/_import.scss";
 
+// Global reset and base styles
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+// Root variables and theming
 body {
   --header-height: 64px;
+  // Ensure proper font rendering
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
